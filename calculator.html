@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Calculator</title>
+    <style>
+      body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: white;
+      }
+      #calculator {
+        background-color: hsl(0, 0%, 15%);
+        max-width: 500px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      }
+      #display {
+        background-color: hsl(0, 0%, 20%);
+        font-size: 3rem;
+        color: white;
+        border: none;
+        padding: 20px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      #keys {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        padding: 25px;
+      }
+      button {
+        width: 100px;
+        height: 100px;
+        border: none;
+        border-radius: 50%;
+        font-size: 2rem;
+        background-color: hsl(0, 0%, 30%);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: hsl(0, 0%, 40%);
+      }
+      button:active {
+        background-color: hsl(0, 0%, 50%);
+      }
+      .button-btn {
+        background-color: hsl(35, 100%, 55%);
+      }
+      .button-btn:hover {
+        background-color: hsl(35, 100%, 65%);
+      }
+      .button-btn:active {
+        background-color: hsl(35, 100%, 75%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="calculator">
+      <input id="display" readonly />
+      <div id="keys">
+        <button onclick="appendToDisplay('+')" class="button-btn">+</button>
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+
+        <button onclick="appendToDisplay('-')" class="button-btn">−</button>
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+
+        <button onclick="appendToDisplay('x')" class="button-btn">x</button>
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('3')">3</button>
+
+        <button onclick="appendToDisplay('÷')" class="button-btn">
+          &divide;
+        </button>
+        <button onclick="appendToDisplay('0')">0</button>
+        <button onclick="appendToDisplay('.')">.</button>
+        <button onclick="calculate()">=</button>
+
+        <button onclick="appendToDisplay('%')" class="button-btn">%</button>
+        <button onclick="appendToDisplay('^')" class="button-btn">^</button>
+        <button onclick="square()" class="button-btn">x<sup>2</sup></button>
+        <button onclick="squareRoot()" class="button-btn">&radic;</button>
+        <button onclick="clearDisplay()" class="button-btn">C</button>
+        <button onclick="cutLast()" class="button-btn">&larr;</button>
+      </div>
+    </div>
+
+    <script>
+      const display = document.getElementById("display");
+
+      function appendToDisplay(input) {
+        display.value += input;
+      }
+
+      function clearDisplay() {
+        display.value = "";
+      }
+
+      function cutLast() {
+        display.value = display.value.slice(0, -1);
+      }
+
+      function calculate() {
+        try {
+          const expression = display.value
+            .replace(/x/g, "*")
+            .replace(/\^/g, "**")
+            .replace(/\÷/g, "/");
+          display.value = eval(expression);
+        } catch (error) {
+          display.value = "ERROR";
+        }
+      }
+
+      function squareRoot() {
+        const number = parseFloat(display.value);
+        if (!isNaN(number)) {
+          display.value = Math.sqrt(number);
+        } else {
+          display.value = "ERROR";
+        }
+      }
+
+      function square() {
+        const number = parseFloat(display.value);
+        if (!isNaN(number)) {
+          display.value = Math.pow(number, 2);
+        } else {
+          display.value = "ERROR";
+        }
+      }
+    </script>
+  </body>
+</html>
